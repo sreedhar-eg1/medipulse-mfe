@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   imports: [RouterModule],
-  selector: 'mp-root',
+  selector: 'mp-appointments-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

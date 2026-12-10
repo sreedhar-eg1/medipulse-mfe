@@ -8,7 +8,7 @@ interface NavItem {
 
 @Component({
   imports: [RouterModule],
-  selector: "mp-root",
+  selector: "mp-shell-root",
   templateUrl: "./app.html",
   styleUrl: "./app.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
