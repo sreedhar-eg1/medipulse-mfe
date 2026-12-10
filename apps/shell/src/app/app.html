@@ -1,2 +1,25 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <strong>MediPulse</strong>
+      <span class="badge">HOST :4200</span>
+    </div>
+
+    <nav aria-label="Primary clinical navigation">
+      @for (item of navItems(); track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      >
+        {{ item.label }}
+      </a>
+      }
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <router-outlet />
+  </main>
+</div>

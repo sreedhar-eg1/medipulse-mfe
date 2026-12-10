@@ -49,6 +49,7 @@
       "unitTestRunner": "vitest-angular"
     },
     "@nx/angular:component": {
+      "style": "scss",
       "type": "component"
     },
     "@schematics/angular:component": {
