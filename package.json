@@ -2,7 +2,18 @@
   "name": "@medipulse/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start:shell": "nx serve shell --port 4200",
+    "start:appointments": "nx serve appointments --port 4201",
+    "start:clinical": "nx serve clinical --port 4202",
+    "start:billing": "nx serve billing --port 4203",
+    "start:mfe": "nx run-many -t serve -p shell appointments --parallel=2",
+    "start:all": "nx run-many -t serve -p shell appointments clinical billing --parallel=4",
+    "build:all": "nx run-many -t build --all --parallel=4",
+    "test": "nx run-many -t test --all",
+    "test:watch": "nx test shell --watch",
+    "test:affected": "nx affected -t test"
+  },
   "private": true,
   "devDependencies": {
     "@angular-devkit/core": "~22.3.0",
