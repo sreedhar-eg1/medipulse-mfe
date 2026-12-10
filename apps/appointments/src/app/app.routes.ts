@@ -1,3 +1,10 @@
-import { Route } from '@angular/router';
+import { Route } from "@angular/router";
 
-export const appRoutes: Route[] = [];
+import { APPOINTMENTS_ROUTES } from "./appointments.routes";
+
+export const appRoutes: Route[] = [
+  {
+    path: "",
+    children: APPOINTMENTS_ROUTES,
+  },
+];
