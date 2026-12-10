@@ -1,0 +1,30 @@
+<section class="appointments-container">
+  <header class="section-header">
+    <div>
+      <h2>Doctor Discovery &amp; Slot Booking</h2>
+      <p class="subtitle">
+        Outpatient consultation schedule and real-time slot availability
+      </p>
+    </div>
+    <span class="counter-pill">
+      Available Slots: {{ availableCount() }} / {{ slots().length }}
+    </span>
+  </header>
+
+  <div class="slot-grid">
+    @for (slot of slots(); track slot.id) {
+      <article class="slot-card" [class.is-booked]="slot.booked">
+        <h3>{{ slot.doctorName }}</h3>
+        <p class="specialty">{{ slot.specialty }}</p>
+        <p class="time">{{ slot.time }}</p>
+        <button
+          type="button"
+          [disabled]="slot.booked"
+          (click)="bookSlot(slot.id)"
+        >
+          {{ slot.booked ? "Booked" : "Reserve Slot" }}
+        </button>
+      </article>
+    }
+  </div>
+</section>

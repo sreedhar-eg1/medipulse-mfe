@@ -1,0 +1,24 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a routerLink="/" class="brand" aria-label="MediPulse Home">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <strong>MediPulse</strong>
+    </a>
+
+    <nav aria-label="Primary clinical navigation">
+      @for (item of navItems(); track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      >
+        {{ item.label }}
+      </a>
+      }
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <router-outlet />
+  </main>
+</div>
