@@ -1,3 +1,25 @@
-import { Route } from '@angular/router';
+import { Route, Routes } from "@angular/router";
 
-export const appRoutes: Route[] = [];
+import { loadRemoteModule } from "@angular-architects/native-federation";
+
+import { ShellHomeComponent } from "./components/shell-home.component";
+
+export const appRoutes: Route[] = [
+  {
+    path: "",
+    pathMatch: "full",
+    component: ShellHomeComponent,
+  },
+  {
+    path: "appointments",
+    loadChildren: () =>
+      loadRemoteModule({
+        remoteName: "appointments",
+        exposedModule: "./Routes",
+      }).then((m: { APPOINTMENTS_ROUTES: Routes }) => m.APPOINTMENTS_ROUTES),
+  },
+  {
+    path: "**",
+    redirectTo: "",
+  },
+];
