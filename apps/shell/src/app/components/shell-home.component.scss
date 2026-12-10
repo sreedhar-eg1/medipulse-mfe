@@ -1,17 +1,59 @@
 .dashboard-welcome {
-  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    color: #475569;
+    margin: 0 0 1.5rem;
+  }
 }
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
 .module-card {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.85rem 1.25rem;
-  background: #0f766e;
-  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0f766e;
+  border-radius: 8px;
+  color: #0f172a;
   text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  .module-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #0f766e;
+  }
+
+  .module-desc {
+    font-size: 0.875rem;
+    color: #64748b;
+  }
 }

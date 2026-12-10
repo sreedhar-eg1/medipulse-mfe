@@ -1,10 +1,9 @@
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand">
-      <span class="pulse-dot"></span>
+    <a routerLink="/" class="brand" aria-label="MediPulse Home">
+      <span class="pulse-dot" aria-hidden="true"></span>
       <strong>MediPulse</strong>
-      <span class="badge">HOST :4200</span>
-    </div>
+    </a>
 
     <nav aria-label="Primary clinical navigation">
       @for (item of navItems(); track item.path) {
