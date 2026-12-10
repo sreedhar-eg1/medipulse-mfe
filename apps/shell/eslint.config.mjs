@@ -14,7 +14,7 @@ export default [
                 "error",
                 {
                     type: "attribute",
-                    prefix: "shell",
+                    prefix: "mp",
                     style: "camelCase"
                 }
             ],
@@ -22,7 +22,7 @@ export default [
                 "error",
                 {
                     type: "element",
-                    prefix: "shell",
+                    prefix: "mp",
                     style: "kebab-case"
                 }
             ]
