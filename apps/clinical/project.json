@@ -7,6 +7,57 @@
   "tags": [],
   "targets": {
     "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/clinical/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "clinical:esbuild:production"
+        },
+        "development": {
+          "target": "clinical:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "clinical:serve-original:development",
+        "tsConfig": "apps/clinical/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "clinical:build",
+        "port": 4202,
+        "staticFilePath": "dist/apps/clinical/browser",
+        "spa": true
+      }
+    },
+    "esbuild": {
       "executor": "@angular/build:application",
       "outputs": [
         "{options.outputPath}"
@@ -25,6 +76,9 @@
         ],
         "styles": [
           "apps/clinical/src/styles.scss"
+        ],
+        "polyfills": [
+          "es-module-shims"
         ]
       },
       "configurations": {
@@ -50,7 +104,7 @@
         }
       }
     },
-    "serve": {
+    "serve-original": {
       "continuous": true,
       "readyWhen": {
         "signal": true
@@ -62,33 +116,11 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "clinical:build:production"
+          "buildTarget": "clinical:esbuild:production"
         },
         "development": {
-          "buildTarget": "clinical:build:development"
+          "buildTarget": "clinical:esbuild:development"
         }
-      }
-    },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "watch": false
-      }
-    },
-    "serve-static": {
-      "continuous": true,
-      "readyWhen": {
-        "signal": true
-      },
-      "dependsOn": [
-        "build"
-      ],
-      "executor": "@nx/web:file-server",
-      "options": {
-        "buildTarget": "clinical:build",
-        "port": 4202,
-        "staticFilePath": "dist/apps/clinical/browser",
-        "spa": true
       }
     }
   }
