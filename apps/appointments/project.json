@@ -2,7 +2,7 @@
   "name": "appointments",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "prefix": "app",
+  "prefix": "mp",
   "sourceRoot": "apps/appointments/src",
   "tags": [],
   "targets": {
