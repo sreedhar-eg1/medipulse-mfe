@@ -7,6 +7,57 @@
   "tags": [],
   "targets": {
     "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/billing/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "billing:esbuild:production"
+        },
+        "development": {
+          "target": "billing:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "billing:serve-original:development",
+        "tsConfig": "apps/billing/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "billing:build",
+        "port": 4203,
+        "staticFilePath": "dist/apps/billing/browser",
+        "spa": true
+      }
+    },
+    "esbuild": {
       "executor": "@angular/build:application",
       "outputs": [
         "{options.outputPath}"
@@ -25,6 +76,9 @@
         ],
         "styles": [
           "apps/billing/src/styles.scss"
+        ],
+        "polyfills": [
+          "es-module-shims"
         ]
       },
       "configurations": {
@@ -50,7 +104,7 @@
         }
       }
     },
-    "serve": {
+    "serve-original": {
       "continuous": true,
       "readyWhen": {
         "signal": true
@@ -62,33 +116,11 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "billing:build:production"
+          "buildTarget": "billing:esbuild:production"
         },
         "development": {
-          "buildTarget": "billing:build:development"
+          "buildTarget": "billing:esbuild:development"
         }
-      }
-    },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "watch": false
-      }
-    },
-    "serve-static": {
-      "continuous": true,
-      "readyWhen": {
-        "signal": true
-      },
-      "dependsOn": [
-        "build"
-      ],
-      "executor": "@nx/web:file-server",
-      "options": {
-        "buildTarget": "billing:build",
-        "port": 4203,
-        "staticFilePath": "dist/apps/billing/browser",
-        "spa": true
       }
     }
   }
