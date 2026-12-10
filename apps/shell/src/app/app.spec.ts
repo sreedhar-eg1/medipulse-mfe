@@ -43,8 +43,8 @@ describe("AppComponent (MediPulse Host Shell)", () => {
     );
 
     expect(links).toEqual([
-      { label: "Command Center", path: "/" },
-      { label: "Appointments", path: "/appointments" },
+      { text: "Command Center", href: "/" },
+      { text: "Appointments", href: "/appointments" },
     ]);
   });
 

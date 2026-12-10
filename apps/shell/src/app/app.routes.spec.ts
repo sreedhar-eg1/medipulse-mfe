@@ -33,7 +33,7 @@ describe("Shell Application Routes (Federation Contract)", () => {
   });
 
   it("should redirect unknown wildcard paths back to root", () => {
-    const wildcardRoute = appRoutes.find((r) => r.path === "*");
+    const wildcardRoute = appRoutes.find((r) => r.path === "**");
     expect(wildcardRoute?.redirectTo).toBe("");
   });
 });
