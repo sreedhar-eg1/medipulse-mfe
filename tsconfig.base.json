@@ -23,6 +23,9 @@
       ],
       "@medipulse/ui": [
         "./libs/ui/src/index.ts"
+      ],
+      "@medipulse/events": [
+        "./libs/events/src/index.ts"
       ]
     }
   },
