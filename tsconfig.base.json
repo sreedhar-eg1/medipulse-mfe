@@ -20,6 +20,9 @@
     "paths": {
       "@medipulse/auth": [
         "./libs/auth/src/index.ts"
+      ],
+      "@medipulse/ui": [
+        "./libs/ui/src/index.ts"
       ]
     }
   },
