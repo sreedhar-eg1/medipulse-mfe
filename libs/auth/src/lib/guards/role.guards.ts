@@ -39,9 +39,7 @@ export class LegacyClinicalRoleGuard implements CanActivate {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  canActivate(
-    route: ActivatedRouteSnapshot,
-  ): MaybeAsync<GuardResult> {
+  canActivate(route: ActivatedRouteSnapshot): MaybeAsync<GuardResult> {
     const allowedRoles =
       (route.data["roles"] as readonly ClinicalRole[] | undefined) ?? [];
 
@@ -53,9 +51,9 @@ export class LegacyClinicalRoleGuard implements CanActivate {
       allowedRoles.length === 0 ||
       this.authService.hasAnyRole(allowedRoles)
     ) {
-      return this.router.createUrlTree(["/"]);
+      return true;
     }
 
-    return true;
+    return this.router.createUrlTree(["/"]);
   }
 }
