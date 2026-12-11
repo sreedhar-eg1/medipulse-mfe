@@ -1,4 +1,13 @@
-import { CanActivateFn, Router, UrlTree } from "@angular/router";
+import {
+  ActivatedRouteSnapshot,
+  CanActivate,
+  CanActivateFn,
+  GuardResult,
+  MaybeAsync,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+} from "@angular/router";
 import { inject } from "@angular/core";
 
 import { AuthService } from "../services/auth.service";
@@ -23,5 +32,30 @@ export function clinicalRoleGuard(allowedRoles: ClinicalRole[]): CanActivateFn {
   };
 }
 
+/**
+ * Classic Class-Based Guard for Legacy NgModule Routes (e.g., billing remote)
+ */
+export class LegacyClinicalRoleGuard implements CanActivate {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
+  canActivate(
+    route: ActivatedRouteSnapshot,
+  ): MaybeAsync<GuardResult> {
+    const allowedRoles =
+      (route.data["roles"] as readonly ClinicalRole[] | undefined) ?? [];
 
+    if (!this.authService.isAuthenticated()) {
+      return this.router.createUrlTree(["/"]);
+    }
+
+    if (
+      allowedRoles.length === 0 ||
+      this.authService.hasAnyRole(allowedRoles)
+    ) {
+      return this.router.createUrlTree(["/"]);
+    }
+
+    return true;
+  }
+}
