@@ -23,7 +23,6 @@ import {
 } from "../guards/role.guards";
 
 import { AuthService } from "../services/auth.service";
-import { inject } from "@angular/core";
 
 describe("@medipulse/auth (Jest)", () => {
   let authService: AuthService;

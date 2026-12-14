@@ -7,7 +7,7 @@ import {
   Router,
   UrlTree,
 } from "@angular/router";
-import { inject } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 
 import { AuthService } from "../services/auth.service";
 
@@ -34,6 +34,9 @@ export function clinicalRoleGuard(allowedRoles: ClinicalRole[]): CanActivateFn {
 /**
  * Classic Class-Based Guard for Legacy NgModule Routes (e.g., billing remote)
  */
+@Injectable({
+  providedIn: "root",
+})
 export class LegacyClinicalRoleGuard implements CanActivate {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
