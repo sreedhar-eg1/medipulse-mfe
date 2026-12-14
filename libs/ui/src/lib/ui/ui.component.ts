@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'lib-ui',
+  selector: 'mp-ui',
   imports: [],
   templateUrl: './ui.component.html',
   styleUrl: './ui.component.scss'

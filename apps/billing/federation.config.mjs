@@ -1,27 +1,43 @@
-import { withNativeFederation, fromPackageJson } from '@angular-architects/native-federation/config';
+import {
+  withNativeFederation,
+  shareAll,
+} from "@angular-architects/native-federation/config";
 
 export default withNativeFederation({
-  name: 'billing',
-
-
+  name: "billing",
 
   exposes: {
-    './Component': './apps/billing/src/app/app.component.ts',
+    "./Component": "./apps/billing/src/app/app.component.ts",
   },
 
   //shareScope: autoShareScope({level: 'minor'}),
 
-  shared: fromPackageJson()
-    .patch(['@angular/*'], {includeSecondaries: { keepAll: true } } ),
+  shared: {
+    ...shareAll({
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    }),
+    "@medipulse/auth": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
+    "@medipulse/ui": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
+    "@medipulse/events": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
+  },
 
   //sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@my-org/*']).get(),
 
-  skip: [
-    'rxjs/ajax',
-    'rxjs/fetch',
-    'rxjs/testing',
-    'rxjs/webSocket',
-  ],
+  skip: ["rxjs/ajax", "rxjs/fetch", "rxjs/testing", "rxjs/webSocket"],
 
   // Please read our docs about configuring native federation:
   // https://native-federation.com/docs/v4/angular-adapter/configuration/
@@ -29,6 +45,6 @@ export default withNativeFederation({
   features: {
     denseChunking: true,
     denseExternals: true,
-    strictImports: false
+    strictImports: false,
   },
 });

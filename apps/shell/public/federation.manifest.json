@@ -1,3 +1,5 @@
 {
-	"appointments": "http://localhost:4201/remoteEntry.json"
+  "appointments": "http://localhost:4201/remoteEntry.json",
+  "clinical": "http://localhost:4202/remoteEntry.json",
+  "billing": "http://localhost:4203/remoteEntry.json"
 }
