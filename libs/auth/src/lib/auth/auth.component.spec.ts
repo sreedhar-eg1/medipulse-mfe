@@ -98,12 +98,12 @@ describe("@medipulse/auth (Jest)", () => {
     const mockState = {} as RouterStateSnapshot;
 
     const nurseAlloed = TestBed.runInInjectionContext(() => {
-      clinicalRoleGuard(["DOCTOR", "NURSE"])(mockRoute, mockState);
+      return clinicalRoleGuard(["DOCTOR", "NURSE"])(mockRoute, mockState);
     });
     expect(nurseAlloed).toBe(true);
 
     const billingDenied = TestBed.runInInjectionContext(() => {
-      clinicalRoleGuard(["BILLING_OFFICER"])(mockRoute, mockState);
+      return clinicalRoleGuard(["BILLING_OFFICER"])(mockRoute, mockState);
     });
     expect(billingDenied).toBeInstanceOf(UrlTree);
   });
