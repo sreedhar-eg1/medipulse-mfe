@@ -4,7 +4,7 @@ export default withNativeFederation({
   name: "clinical",
 
   exposes: {
-    "./Component": "./apps/clinical/src/app/app.component.ts",
+    "./Routes": ".apps/clinical/src/app/clinical.routes.ts"
   },
 
   //shareScope: autoShareScope({level: 'minor'}),

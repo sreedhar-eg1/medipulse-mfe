@@ -1,10 +1,10 @@
 import { Route } from "@angular/router";
 
-import { ClinicalHomeComponent } from "./components/clinical-home/clinical-home.component";
+import { CLINICAL_ROUTES } from "./clinical.routes";
 
-export const CLINICAL_ROUTES: Route[] = [
+export const routes: Route[] = [
   {
     path: "",
-    component: ClinicalHomeComponent,
+    children: CLINICAL_ROUTES,
   },
 ];
