@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { CommonModule } from "@angular/common";
-import { inject } from "@angular/core";
 
 import { ClinicalEventBusService } from "@medipulse/events";
 
@@ -17,7 +16,7 @@ describe("BillingHomeComponent (Classic NgModule + Jest)", () => {
       imports: [CommonModule],
     });
 
-    eventBus = inject(ClinicalEventBusService);
+    eventBus = TestBed.inject(ClinicalEventBusService);
     fixture = TestBed.createComponent(BillingHomeComponent);
     await fixture.whenStable();
     compiled = fixture.nativeElement as HTMLElement;
