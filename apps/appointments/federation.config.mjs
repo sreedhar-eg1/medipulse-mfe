@@ -19,6 +19,21 @@ export default withNativeFederation({
       strictVersion: true,
       requiredVersion: "auto",
     }),
+    "@medipulse/auth": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
+    "@medipulse/ui": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
+    "@medipulse/events": {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: "auto",
+    },
   },
 
   //sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@my-org/*']).get(),
