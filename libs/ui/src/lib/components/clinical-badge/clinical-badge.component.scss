@@ -1,0 +1,30 @@
+.mp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  &--neutral {
+    background-color: #e2e8f0;
+    color: #1e293b;
+  }
+
+  &--success {
+    background-color: #ccfbf1;
+    color: #115e59;
+  }
+
+  &--warning {
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+
+  &--critical {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+}
