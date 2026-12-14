@@ -4,7 +4,7 @@ import { ClinicalBadgeComponent } from "@medipulse/ui";
 import { ClinicalEventBusService } from "@medipulse/events";
 
 @Component({
-  selector: "app-clinical-home",
+  selector: "mp-clinical-home",
   imports: [ClinicalBadgeComponent],
   templateUrl: "./clinical-home.component.html",
   styleUrl: "./clinical-home.component.scss",
