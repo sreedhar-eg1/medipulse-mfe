@@ -7,7 +7,7 @@ export default withNativeFederation({
   name: "billing",
 
   exposes: {
-    "./Routes": "./apps/billing/src/app/app.component.ts",
+    "./Module": "./apps/billing/src/app/billing-module.ts",
   },
 
   //shareScope: autoShareScope({level: 'minor'}),

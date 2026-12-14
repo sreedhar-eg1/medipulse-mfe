@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 
 import { ClinicalEventBusService } from "@medipulse/events";
 
@@ -8,6 +8,7 @@ import { ClinicalEventBusService } from "@medipulse/events";
   standalone: false,
   templateUrl: "./billing-home.component.html",
   styleUrl: "./billing-home.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BillingHomeComponent {
   protected readonly eventBus = inject(ClinicalEventBusService);
