@@ -109,7 +109,7 @@ describe("@medipulse/auth (Jest)", () => {
   });
 
   it("should enforce role restrictions in classic LegacyClinicalRoleGuard", () => {
-    const legacyGuard = inject(LegacyClinicalRoleGuard);
+    const legacyGuard = TestBed.inject(LegacyClinicalRoleGuard);
     const redirectSpy = jest.spyOn(router, "createUrlTree");
 
     authService.setSession({
