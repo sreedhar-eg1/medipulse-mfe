@@ -1,0 +1,25 @@
+<section class="clinical-workspace">
+  <header class="workspace-header">
+    <div>
+      <h2>Electronic Health Records &amp; Vitals</h2>
+      <p>Clinical chart review, vitals trending, and e-prescribing</p>
+    </div>
+    <mp-clinical-badge
+      [label]="
+        eventBus.hasActivePatient() ? 'Chart Active' : 'No Patient Selected'
+      "
+      [tone]="eventBus.hasActivePatient() ? 'success' : 'neutral'"
+    />
+  </header>
+
+  <div class="patient-banner">
+    @if (eventBus.activePatient(); as patient) {
+      <strong>Active Chart:</strong> {{ patient.fullName }} ({{ patient.mrn }})
+    } @else {
+      <p>
+        Select a patient from the Appointments queue to open their clinical
+        chart.
+      </p>
+    }
+  </div>
+</section>
