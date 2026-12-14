@@ -2,7 +2,7 @@ import { Route, Routes } from "@angular/router";
 
 import { loadRemoteModule } from "@angular-architects/native-federation";
 
-import { ShellHomeComponent } from "./components/shell-home.component";
+import { ShellHomeComponent } from "./components/shell-home/shell-home.component";
 
 export const appRoutes: Route[] = [
   {

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { App } from "./app";
 import { provideRouter } from "@angular/router";
-import { ShellHomeComponent } from "./components/shell-home.component";
+import { ShellHomeComponent } from "./components/shell-home/shell-home.component";
 
 describe("AppComponent (MediPulse Host Shell)", () => {
   let fixture: ComponentFixture<App>;
