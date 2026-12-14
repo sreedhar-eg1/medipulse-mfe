@@ -5,7 +5,6 @@ import {
   GuardResult,
   MaybeAsync,
   Router,
-  RouterStateSnapshot,
   UrlTree,
 } from "@angular/router";
 import { inject } from "@angular/core";
