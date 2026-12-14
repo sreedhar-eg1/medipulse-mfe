@@ -14,7 +14,7 @@ const eslintConfig = [
                 "error",
                 {
                     type: "attribute",
-                    prefix: "app",
+                    prefix: "mp",
                     style: "camelCase"
                 }
             ],
@@ -22,7 +22,7 @@ const eslintConfig = [
                 "error",
                 {
                     type: "element",
-                    prefix: "app",
+                    prefix: "mp",
                     style: "kebab-case"
                 }
             ]

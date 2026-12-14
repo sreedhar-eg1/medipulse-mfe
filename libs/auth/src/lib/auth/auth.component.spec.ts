@@ -23,7 +23,6 @@ import {
 } from "../guards/role.guards";
 
 import { AuthService } from "../services/auth.service";
-import { inject } from "@angular/core";
 
 describe("@medipulse/auth (Jest)", () => {
   let authService: AuthService;
@@ -98,18 +97,18 @@ describe("@medipulse/auth (Jest)", () => {
     const mockState = {} as RouterStateSnapshot;
 
     const nurseAlloed = TestBed.runInInjectionContext(() => {
-      clinicalRoleGuard(["DOCTOR", "NURSE"])(mockRoute, mockState);
+      return clinicalRoleGuard(["DOCTOR", "NURSE"])(mockRoute, mockState);
     });
     expect(nurseAlloed).toBe(true);
 
     const billingDenied = TestBed.runInInjectionContext(() => {
-      clinicalRoleGuard(["BILLING_OFFICER"])(mockRoute, mockState);
+      return clinicalRoleGuard(["BILLING_OFFICER"])(mockRoute, mockState);
     });
     expect(billingDenied).toBeInstanceOf(UrlTree);
   });
 
   it("should enforce role restrictions in classic LegacyClinicalRoleGuard", () => {
-    const legacyGuard = inject(LegacyClinicalRoleGuard);
+    const legacyGuard = TestBed.inject(LegacyClinicalRoleGuard);
     const redirectSpy = jest.spyOn(router, "createUrlTree");
 
     authService.setSession({
