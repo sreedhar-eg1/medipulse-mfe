@@ -7,6 +7,13 @@ import {
   withComponentInputBinding,
   withViewTransitions,
 } from "@angular/router";
+import {
+  provideHttpClient,
+  withFetch,
+  withInterceptors,
+} from "@angular/common/http";
+
+import { authTokenInterceptor } from "@medipulse/auth";
 
 import { appRoutes } from "./app.routes";
 
@@ -18,5 +25,6 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withViewTransitions(),
     ),
+    provideHttpClient(withFetch(), withInterceptors([authTokenInterceptor])),
   ],
 };
