@@ -26,6 +26,7 @@
     "serve": {
       "executor": "@angular-architects/native-federation:build",
       "options": {
+        "proxyConfig": "proxy.conf.json",
         "target": "appointments:serve-original:development",
         "tsConfig": "apps/appointments/tsconfig.federation.json",
         "rebuildDelay": 500,

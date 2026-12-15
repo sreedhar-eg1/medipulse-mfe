@@ -26,6 +26,7 @@
     "serve": {
       "executor": "@angular-architects/native-federation:build",
       "options": {
+        "proxyConfig": "proxy.conf.json",
         "target": "clinical:serve-original:development",
         "tsConfig": "apps/clinical/tsconfig.federation.json",
         "rebuildDelay": 500,
@@ -46,9 +47,7 @@
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "clinical:build",
@@ -59,9 +58,7 @@
     },
     "esbuild": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/clinical",
@@ -74,12 +71,8 @@
             "input": "apps/clinical/public"
           }
         ],
-        "styles": [
-          "apps/clinical/src/styles.scss"
-        ],
-        "polyfills": [
-          "es-module-shims"
-        ]
+        "styles": ["apps/clinical/src/styles.scss"],
+        "polyfills": ["es-module-shims"]
       },
       "configurations": {
         "production": {
