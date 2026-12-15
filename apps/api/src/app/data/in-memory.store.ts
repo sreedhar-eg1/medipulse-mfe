@@ -1,4 +1,4 @@
-import { ClinicalUserRecord, ClinicalVitalsEntity, BillingInvoiceEntity, DoctorSlotEntity } from "./models/domain.model";
+import { ClinicalUserRecord, ClinicalVitalsEntity, BillingInvoiceEntity, DoctorSlotEntity } from "../models/domain.model";
 
 export class ClinicalDataStore {
     public readonly users: readonly ClinicalUserRecord[] = [
