@@ -1,0 +1,77 @@
+.auth-card {
+  max-width: 440px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    color: #0f172a;
+  }
+
+  .subtitle {
+    margin: 0 0 1.5rem;
+    font-size: 0.875rem;
+    color: #475569;
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  input,
+  select {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.925rem;
+
+    &:focus {
+      outline: 2px solid #0f766e;
+      border-color: transparent;
+    }
+  }
+}
+
+.error-banner {
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #991b1b;
+  font-size: 0.85rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #0f766e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  &:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+}
