@@ -18,6 +18,13 @@
     color: #475569;
     margin: 0 0 1.5rem;
   }
+
+  .welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
 }
 
 .module-grid {

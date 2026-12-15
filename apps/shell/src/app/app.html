@@ -14,6 +14,10 @@
       >
         {{ item.label }}
       </a>
+      } @if (authService.isAuthenticated()) {
+      <button type="button" class="signout-btn" (click)="signOut()">
+        Sign Out
+      </button>
       }
     </nav>
   </header>

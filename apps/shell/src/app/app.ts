@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
-import { RouterModule } from "@angular/router";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from "@angular/core";
+import { Router, RouterModule } from "@angular/router";
+
+import { AuthService } from "@medipulse/auth";
 
 interface NavItem {
   label: string;
@@ -14,8 +21,18 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  protected readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
   protected readonly navItems = signal<readonly NavItem[]>([
     { label: "Command Center", path: "/" },
     { label: "Appointments", path: "/appointments" },
+    { label: "Clinical EHR", path: "/clinical" },
+    { label: "Billing & Claims", path: "/billing" },
   ]);
+
+  protected signOut(): void {
+    this.authService.clearSession();
+    this.router.navigate(["/"]);
+  }
 }
