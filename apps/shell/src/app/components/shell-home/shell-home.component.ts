@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+
+import { AuthService } from "@medipulse/auth";
+import { ClinicalBadgeComponent } from "@medipulse/ui";
+
+import { ClinicalLoginComponent } from "../clinical-login/clinical-login.component";
 
 @Component({
-  selector: 'mp-shell-home',
-  imports: [],
-  templateUrl: './shell-home.component.html',
-  styleUrl: './shell-home.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "mp-shell-home",
+  imports: [ClinicalLoginComponent, ClinicalBadgeComponent],
+  templateUrl: "./shell-home.component.html",
+  styleUrl: "./shell-home.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ShellHomeComponent {}
+export class ShellHomeComponent {
+  protected authService = inject(AuthService);
+}
