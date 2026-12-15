@@ -1,33 +1,8 @@
-#!/usr/bin/env tsx
-// @nx-target-name: serve
-import express from 'express';
+import { createApp } from "./app/create-app";
 
-const host = process.env.HOST ?? 'localhost';
-const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+const port = Number(process.env["PORT"] ?? 3333);
+const app = createApp();
 
-const app = express();
-
-app.get('/', (req, res) => {
-    res.send({ 'message': 'Hello API'});
-});
-
-const server = app.listen(port, host, async (error?: Error) => {
-    if (error) {
-      throw error;
-    }
-    console.log(`[ ready ] http://${host}:${port}`);
-    // Set when Nx waits for this server to be ready
-    if (process.env.NX_READY_SIGNAL_SOCKET) {
-      try {
-        // Function keeps TypeScript and bundlers from rewriting or bundling the import
-        const load = new Function('s', 'return import(s)') as (s: string) => Promise<{ emitReadySignal(server: unknown): boolean }>;
-        (await load('@nx/js/ready-signal')).emitReadySignal(server);
-      } catch {
-        // @nx/js isn't installed
-      }
-    }
-});
-
-process.on('SIGTERM', () => {
-    server.close(() => process.exit(0));
+app.listen(port, () => {
+  console.log(`[MediPulse API] Listening on port ${port}`);
 });
