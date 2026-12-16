@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { RouterLink } from "@angular/router";
 
 import { AuthService } from "@medipulse/auth";
 import { ClinicalBadgeComponent } from "@medipulse/ui";
@@ -7,7 +8,7 @@ import { ClinicalLoginComponent } from "../clinical-login/clinical-login.compone
 
 @Component({
   selector: "mp-shell-home",
-  imports: [ClinicalLoginComponent, ClinicalBadgeComponent],
+  imports: [ClinicalLoginComponent, ClinicalBadgeComponent, RouterLink],
   templateUrl: "./shell-home.component.html",
   styleUrl: "./shell-home.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

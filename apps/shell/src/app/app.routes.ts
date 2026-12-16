@@ -1,3 +1,4 @@
+import { Type } from "@angular/core";
 import { Route, Routes } from "@angular/router";
 
 import { loadRemoteModule } from "@angular-architects/native-federation";
@@ -9,10 +10,18 @@ function loadSafeRemoteRoutes(
   remoteName: string,
   exposedModule: string,
   exportKey: string,
-): () => Promise<Routes> {
+): () => Promise<Routes | Type<unknown>> {
   return () =>
     loadRemoteModule({ remoteName, exposedModule })
-      .then((m: Record<string, Routes>) => m[exportKey])
+      .then((m: Record<string, Routes | Type<unknown> | undefined>) => {
+        const entry = m[exportKey];
+        if (!entry) {
+          throw new Error(
+            `Remote "${remoteName}" exposed module "${exposedModule}" does not export "${exportKey}".`,
+          );
+        }
+        return entry;
+      })
       .catch((err: unknown) => {
         console.error(
           `[MediPulse Shell] Remote "${remoteName}" unavailable:`,
@@ -46,7 +55,7 @@ export const appRoutes: Route[] = [
   },
   {
     path: "billing",
-    loadChildren: loadSafeRemoteRoutes("billing", "./Module", "BILLING_ROUTES"),
+    loadChildren: loadSafeRemoteRoutes("billing", "./Module", "BillingModule"),
   },
   {
     path: "**",

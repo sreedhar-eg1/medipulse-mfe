@@ -109,26 +109,26 @@ export function createApp(store = new ClinicalDataStore()): Express {
 
       res.json(updatedSlot);
     },
+  );
 
-    // 4. Clinical EHR Vitals Endpoints (Restricted to DOCTOR, NURSE, ADMIN)
-    app.get(
-      "/api/clinical/vitals",
-      authenticateJwt,
-      requireRoles(["DOCTOR", "NURSE", "ADMIN"]),
-      (_req: Request, res: Response) => {
-        res.json(store.vitals);
-      },
-    ),
+  // 4. Clinical EHR Vitals Endpoints (Restricted to DOCTOR, NURSE, ADMIN)
+  app.get(
+    "/api/clinical/vitals",
+    authenticateJwt,
+    requireRoles(["DOCTOR", "NURSE", "ADMIN"]),
+    (_req: Request, res: Response) => {
+      res.json(store.vitals);
+    },
+  );
 
-    // 5. Billing & Claims Endpoints (Restricted to BILLING_OFFICER, ADMIN)
-    app.get(
-      "/api/billing/invoices",
-      authenticateJwt,
-      requireRoles(["BILLING_OFFICER", "ADMIN"]),
-      (_req: Request, res: Response) => {
-        res.json(store.invoices);
-      },
-    ),
+  // 5. Billing & Claims Endpoints (Restricted to BILLING_OFFICER, ADMIN)
+  app.get(
+    "/api/billing/invoices",
+    authenticateJwt,
+    requireRoles(["BILLING_OFFICER", "ADMIN"]),
+    (_req: Request, res: Response) => {
+      res.json(store.invoices);
+    },
   );
 
   return app;

@@ -41,11 +41,13 @@
     },
     "serve": {
       "continuous": true,
+      "executor": "@nx/js:node",
       "dependsOn": [
         "^build"
       ],
-      "readyWhen": {
-        "signal": true
+      "options": {
+        "buildTarget": "api:build",
+        "watch": true
       }
     }
   }

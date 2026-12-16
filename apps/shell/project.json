@@ -26,7 +26,6 @@
     "serve": {
       "executor": "@angular-architects/native-federation:build",
       "options": {
-        "proxyConfig": "proxy.conf.json",
         "target": "shell:serve-original:development",
         "tsConfig": "apps/shell/tsconfig.federation.json",
         "rebuildDelay": 500,
@@ -113,7 +112,8 @@
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "options": {
-        "port": 4200
+        "port": 4200,
+        "proxyConfig": "proxy.conf.json"
       },
       "configurations": {
         "production": {
