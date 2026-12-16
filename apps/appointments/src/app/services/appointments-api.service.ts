@@ -39,7 +39,7 @@ export class AppointmentsApiService {
   }
 
   public bookSlot(
-    slotId: number,
+    slotId: string,
     payload: BookSlotRequest,
   ): Observable<DoctorSlot> {
     return this.http.post<DoctorSlot>(

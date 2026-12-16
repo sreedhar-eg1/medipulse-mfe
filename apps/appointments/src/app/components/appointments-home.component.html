@@ -6,25 +6,137 @@
         Outpatient consultation schedule and real-time slot availability
       </p>
     </div>
-    <span class="counter-pill">
-      Available Slots: {{ availableCount() }} / {{ slots().length }}
-    </span>
+    <mp-clinical-badge
+      [label]="'Available Slots: ' + availableCount() + ' / ' + slots().length"
+      tone="success"
+    />
   </header>
 
+  <!-- Search & Specialty Filter Bar -->
+  <div class="filter-bar" role="search">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search physician by name or specialty..."
+      aria-label="Search physician by name or specialty"
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+    />
+
+    <div class="specialty-pills" role="group" aria-label="Filter by specialty">
+      @for (spec of specialties; track spec) {
+        <button
+          type="button"
+          [class.active]="selectedSpecialty() === spec"
+          (click)="selectedSpecialty.set(spec)"
+        >
+          {{ spec }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Patient Intake Details for Next Booking -->
+  <div class="patient-intake-bar">
+    <label for="patient-name-input">Patient Full Name</label>
+    <input
+      id="patient-name-input"
+      type="text"
+      [value]="patientName()"
+      (input)="onPatientNameInput($event)"
+    />
+
+    <label for="patient-mrn-input">Medical Record Number (MRN)</label>
+    <input
+      id="patient-mrn-input"
+      type="text"
+      [value]="patientMrn()"
+      (input)="onPatientMrnInput($event)"
+    />
+  </div>
+
+  @if (errorMessage(); as error) {
+    <div class="status-banner status-banner--error" role="alert">
+      {{ error }}
+    </div>
+  }
+
+  @if (confirmationMessage(); as confirmation) {
+    <div class="status-banner status-banner--success" role="status">
+      {{ confirmation }}
+    </div>
+  }
+
+  <!-- Consultation Slot Cards -->
   <div class="slot-grid">
     @for (slot of slots(); track slot.id) {
       <article class="slot-card" [class.is-booked]="slot.booked">
-        <h3>{{ slot.doctorName }}</h3>
-        <p class="specialty">{{ slot.specialty }}</p>
-        <p class="time">{{ slot.time }}</p>
+        <div>
+          <div class="card-top">
+            <h3>{{ slot.doctorName }}</h3>
+            <mp-clinical-badge
+              [label]="slot.booked ? 'Reserved' : 'Open'"
+              [tone]="slot.booked ? 'neutral' : 'success'"
+            />
+          </div>
+          <p class="specialty">{{ slot.specialty }}</p>
+          <p class="time">Window: {{ slot.time }}</p>
+          <p class="fee">Consultation Fee: ₹{{ slot.consultationFee }}</p>
+
+          @if (slot.booked && slot.patientName) {
+            <p class="assigned-patient">
+              Patient: {{ slot.patientName }} ({{ slot.patientMrn }})
+            </p>
+          }
+        </div>
+
         <button
           type="button"
-          [disabled]="slot.booked"
-          (click)="bookSlot(slot.id)"
+          class="book-btn"
+          [disabled]="slot.booked || bookingSlotId() === slot.id"
+          (click)="requestBooking(slot)"
         >
-          {{ slot.booked ? "Booked" : "Reserve Slot" }}
+          @if (bookingSlotId() === slot.id) {
+            Confirming...
+          } @else if (slot.booked) {
+            Booked
+          } @else {
+            Reserve Slot
+          }
         </button>
       </article>
+    } @empty {
+      <p>No consultation slots match your current search filter.</p>
     }
   </div>
+
+  <!-- Deferred Outpatient Check-In Queue -->
+  @defer (on viewport) {
+    <section class="queue-section" aria-label="Checked-in outpatient queue">
+      <h3>Outpatient Check-In Queue</h3>
+      <div class="queue-list">
+        @for (bookedSlot of bookedSlots(); track bookedSlot.id) {
+          <div class="queue-row">
+            <div>
+              <strong>{{ bookedSlot.patientName }}</strong> ({{
+                bookedSlot.patientMrn
+              }}) &mdash; Consulting with
+              <span>{{ bookedSlot.doctorName }}</span> ({{ bookedSlot.time }})
+            </div>
+            <button
+              type="button"
+              class="chart-btn"
+              (click)="openPatientChart(bookedSlot)"
+            >
+              Open Clinical Chart &rarr;
+            </button>
+          </div>
+        } @empty {
+          <p>No patients currently checked into the outpatient queue.</p>
+        }
+      </div>
+    </section>
+  } @placeholder {
+    <div class="defer-placeholder">Loading outpatient check-in queue...</div>
+  }
 </section>
