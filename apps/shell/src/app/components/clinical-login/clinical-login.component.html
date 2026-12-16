@@ -1,0 +1,57 @@
+<section class="auth-card" aria-labelledby="login-heading">
+  <h2 id="login-heading">Clinician Sign In</h2>
+  <p class="subtitle">
+    Authenticate to unlock role-authorized clinical modules
+  </p>
+
+  <form (ngSubmit)="submitLogin()">
+    <div class="field-group">
+      <label for="role-preset">Clinical Role Preset</label>
+      <select
+        id="role-preset"
+        [ngModel]="selectedEmail()"
+        (ngModelChange)="selectPreset($event)"
+        name="rolePreset"
+      >
+        <option value="doctor@medipulse.io">Cardiologist (Doctor)</option>
+        <option value="nurse@medipulse.io">Outpatient Triage (Nurse)</option>
+        <option value="billing@medipulse.io">
+          Revenue Cycle (Billing Officer)
+        </option>
+        <option value="admin@medipulse.io">Clinical Operations (Admin)</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="email-input">Work Email</label>
+      <input
+        id="email-input"
+        type="email"
+        name="email"
+        [ngModel]="selectedEmail()"
+        (ngModelChange)="selectedEmail.set($event)"
+        required
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="password-input">Password</label>
+      <input
+        id="password-input"
+        type="password"
+        name="password"
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)"
+        required
+      />
+    </div>
+
+    @if (errorMessage(); as error) {
+      <div class="error-banner" role="alert">{{ error }}</div>
+    }
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? "Authenticating..." : "Sign In to Portal" }}
+    </button>
+  </form>
+</section>

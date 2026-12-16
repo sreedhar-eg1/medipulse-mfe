@@ -1,14 +1,46 @@
-<section class="dashboard-welcome">
-  <h1>MediPulse Clinical Operations Portal</h1>
-  <p>Select a clinical workspace module to begin:</p>
+@if (!authService.isAuthenticated()) {
+  <mp-clinical-login />
+} @else {
+  <section class="dashboard-welcome">
+    <header class="welcome-header">
+      <div>
+        <h1>MediPulse Clinical Operations Portal</h1>
+        @if (authService.currentUser(); as user) {
+          <p>
+            Signed in as <strong>{{ user.name }}</strong> ({{
+              user.department
+            }})
+          </p>
+        }
+      </div>
+      @if (authService.currentUser(); as user) {
+        <mp-clinical-badge [label]="user.role" tone="success" />
+      }
+    </header>
 
-  <div class="module-grid">
-    <a routerLink="/appointments" class="module-card">
-      <span class="module-title">Appointments &amp; Queue &rarr;</span>
-      <span class="module-desc">
-        Physician discovery, outpatient slot scheduling, and patient check-in
-        queue.
-      </span>
-    </a>
-  </div>
-</section>
+    <div class="module-grid">
+      <a routerLink="/appointments" class="module-card">
+        <span class="module-title">Appointments &amp; Queue &rarr;</span>
+        <span class="module-desc">
+          Physician discovery, outpatient slot scheduling, and patient check-in
+          queue.
+        </span>
+      </a>
+
+      <a routerLink="/clinical" class="module-card">
+        <span class="module-title">Clinical EHR &amp; Vitals &rarr;</span>
+        <span class="module-desc">
+          Electronic health records, vitals monitoring, and e-prescribing.
+        </span>
+      </a>
+
+      <a routerLink="/billing" class="module-card">
+        <span class="module-title">Billing &amp; Claims &rarr;</span>
+        <span class="module-desc">
+          Outpatient invoicing, insurance pre-authorization, and claim
+          settlement.
+        </span>
+      </a>
+    </div>
+  </section>
+}

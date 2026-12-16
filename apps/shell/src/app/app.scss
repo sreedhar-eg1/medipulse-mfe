@@ -55,3 +55,18 @@ nav a.active {
 .workspace {
   flex: 1;
 }
+
+.signout-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #f8fafc;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+  }
+}
