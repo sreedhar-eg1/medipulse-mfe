@@ -33,7 +33,7 @@
         "cacheExternalArtifacts": true,
         "dev": true,
         "devServer": true,
-        "port": 0
+        "port": 4202
       }
     },
     "test": {
