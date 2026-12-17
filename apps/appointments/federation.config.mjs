@@ -1,6 +1,6 @@
 import {
   withNativeFederation,
-  shareAll,
+  fromPackageJson,
 } from "@angular-architects/native-federation/config";
 
 export default withNativeFederation({
@@ -14,11 +14,13 @@ export default withNativeFederation({
   //shareScope: autoShareScope({level: 'minor'}),
 
   shared: {
-    ...shareAll({
+    ...fromPackageJson({
       singleton: true,
       strictVersion: true,
       requiredVersion: "auto",
-    }),
+    })
+      .patch(["@angular/*"], { includeSecondaries: { keepAll: true } })
+      .get(),
     "@medipulse/auth": {
       singleton: true,
       strictVersion: true,
